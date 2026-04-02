@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Diri</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #dfe9f3, #ffffff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      width: 350px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #45a049;
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f5f5f5;
+      border-radius: 10px;
+    }
+
+    .label {
+      font-weight: bold;
+    }
+
+    .hapus {
+      background: #e74c3c;
+      margin-top: 5px;
+    }
+
+    .hapus:hover {
+      background: #c0392b;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Form Data Diri</h2>
+
+  <input type="text" id="nama" placeholder="Masukkan Nama">
+  <input type="text" id="alamat" placeholder="Masukkan Alamat">
+  <input type="text" id="hp" placeholder="Masukkan Nomor HP">
+  <input type="number" id="usia" placeholder="Masukkan Usia">
+
+  <button onclick="simpanData()">Simpan Data</button>
+  <button class="hapus" onclick="hapusData()">Hapus Data</button>
+
+  <div class="result" id="output" style="display:none;"></div>
+</div>
+
+<script>
+function simpanData() {
+  const data = {
+    nama: document.getElementById("nama").value,
+    alamat: document.getElementById("alamat").value,
+    hp: document.getElementById("hp").value,
+    usia: document.getElementById("usia").value
+  };
+
+  localStorage.setItem("dataDiri", JSON.stringify(data));
+  tampilkanData();
+}
+
+function tampilkanData() {
+  const data = JSON.parse(localStorage.getItem("dataDiri"));
+
+  if (data) {
+    document.getElementById("output").innerHTML = `
+      <p><span class="label">Nama:</span> ${data.nama}</p>
+      <p><span class="label">Alamat:</span> ${data.alamat}</p>
+      <p><span class="label">Nomor HP:</span> ${data.hp}</p>
+      <p><span class="label">Usia:</span> ${data.usia} Tahun</p>
+    `;
+    document.getElementById("output").style.display = "block";
+  }
+}
+
+function hapusData() {
+  localStorage.removeItem("dataDiri");
+  document.getElementById("output").style.display = "none";
+}
+
+// Load otomatis saat halaman dibuka
+window.onload = function() {
+  const data = JSON.parse(localStorage.getItem("dataDiri"));
+  if (data) {
+    document.getElementById("nama").value = data.nama;
+    document.getElementById("alamat").value = data.alamat;
+    document.getElementById("hp").value = data.hp;
+    document.getElementById("usia").value = data.usia;
+    tampilkanData();
+  }
+}
+</script>
+
+</body>
+</html>
